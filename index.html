@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SupaBase</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body class="bg-dark">
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-4">
+          <div class="card shadow">
+            <div class="card-body bg-warning text-light">
+              <h4 class="text-center mb-4 text-light">Register</h4>
+
+              <form onsubmit="registrar(event)">
+                <div class="mb-3">
+                  <label for="name" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="name" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label">Password</label>
+                  <input type="password" class="form-control" id="password" />
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100">
+                  Submit
+                </button>
+              </form>
+
+            </div>
+
+          </div>
+
+          <div id="mensaje" class="text-center mt-4">
+            <!--- <span class="text-"></span> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      const urlSupabase = "https://suwzoqvbsgmhxjdelyjh.supabase.co";
+      const apiKeySupabase =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1d3pvcXZic2dtaHhqZGVseWpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NzYxOTYsImV4cCI6MjA5MzA1MjE5Nn0.RiifuvfQVhoRqEQYggXYqdqfWJJEyv4ueIxv37JzKQ4";
+      const ClientSupabase = supabase.createClient(urlSupabase, apiKeySupabase);
+
+
+      async function registrar(e){
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const mensaje = document.getElementById("mensaje");
+
+        mensaje.innerHTML = "Resgistrando usuario...";
+
+        try{
+          const {data, error} =await ClientSupabase.auth.signUp(
+            {
+              email: email,
+              password: password
+            }
+          );
+          if(error){
+            mensaje.innerHTML = `<span class="text-warning">Error : ${error.message}</span>`;
+            return;
+          }
+
+
+          const user = data.user;
+
+          if(!user){
+            mensaje.innerHTML = `<span class="text-warning">Confrima tu email</span>`;
+            return;
+          }
+
+          const {error: errorInsert}= await ClientSupabase
+          .from("usuarios")
+          .insert(
+            [{
+              id:user.id,
+              name:name,
+            }]
+          );
+
+          if(errorInsert){
+            mensaje.innerHTML = `<span class="text-warning">Error: ${errorInsert.message}</span>`;
+            return;
+          }
+
+          mensaje.innerHTML = `<span class="text-success">Usuario registrado correctamente</span>`;
+
+        }catch(err){
+          mensaje.innerHTML = `<span class="text-danger">Error Inesperado</span>`;
+          console.error(err);
+        }
+        
+      }
+
+
+      /*async function probarConexion() {
+            const { data, error } = ClientSupabase
+            .from("usuarios")
+            .select("*")
+            .limit(1)
+            ;
+
+            if(error) {
+                console.error("Error al conectar: " , error.message);
+            }else{
+                console.log("Conexión exitosa: ", data);
+            }
+        }*/
+
+      /* async function registrar(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const { data, error } = await ClientSupabase.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        name: name
+                    }
+                }
+            });
+
+            if (error) {
+                alert("Error: " + error.message);
+            } else {
+                alert("User registered successfully!");
+            }
+        } */
+    </script>
+  </body>
+</html>
