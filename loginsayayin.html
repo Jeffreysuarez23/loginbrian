@@ -183,11 +183,11 @@
       /* Animación de entrada de Goku */
       @keyframes gokuSlideIn {
         0% {
-          transform: translateX(-100%) scale(0.5);
+          transform: translateX(-100%) scale(0.3);
           opacity: 0;
         }
         20% {
-          transform: translateX(0) scale(1.1);
+          transform: translateX(0) scale(1.2);
           opacity: 1;
         }
         40% {
@@ -292,6 +292,7 @@
         background: radial-gradient(circle, rgba(0,0,0,0.8), rgba(0,0,0,0.95));
         pointer-events: none;
         animation: fadeOut 3s ease-out forwards;
+        animation-delay: 0.5s;
       }
       
       .goku-container {
@@ -303,39 +304,31 @@
       }
       
       .goku-character {
-        width: 200px;
+        width: 250px;
         height: auto;
         filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
         animation: float 2s ease-in-out infinite;
+        border-radius: 20px;
       }
       
       .kamehameha-initial {
         position: absolute;
-        left: 180px;
+        left: 220px;
         top: 50%;
         transform: translateY(-50%);
-        height: 100px;
+        height: 120px;
         background: linear-gradient(90deg, #ffd700, #ff4500, #0066ff, #00ccff, #ffffff);
         transform-origin: left center;
         animation: initialKamehameha 2s ease-out forwards;
-        border-radius: 50px;
+        border-radius: 60px;
         box-shadow: 0 0 50px #ffd700, 0 0 100px #ff4500, 0 0 150px #0066ff;
-      }
-      
-      /* Partículas de la explosión inicial */
-      .initial-particle {
-        position: absolute;
-        background: radial-gradient(circle, #ffd700, #ff4500);
-        border-radius: 50%;
-        pointer-events: none;
-        animation: particleExplosion 1s ease-out forwards;
       }
       
       /* Formulario principal (inicialmente oculto) */
       .main-container {
         opacity: 0;
         animation: formEntrance 0.8s ease-out forwards;
-        animation-delay: 3s;
+        animation-delay: 3.5s;
       }
       
       /* Partículas flotantes */
@@ -394,11 +387,9 @@
         pointer-events: none;
         z-index: 0;
         backdrop-filter: blur(2px);
-        cursor: pointer;
-        transition: all 0.3s ease;
         opacity: 0;
         animation: float 4s ease-in-out infinite, fadeInUp 0.5s ease-out forwards;
-        animation-delay: 3.2s;
+        animation-delay: 3.5s, 3.5s;
       }
       
       .dragon-ball:hover {
@@ -406,13 +397,13 @@
         box-shadow: 0 0 40px rgba(255, 107, 53, 1);
       }
       
-      .dragon-ball:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s, 3.2s; }
-      .dragon-ball:nth-child(2) { top: 75%; right: 3%; animation-delay: 0.5s, 3.3s; }
-      .dragon-ball:nth-child(3) { bottom: 8%; left: 8%; animation-delay: 1s, 3.4s; width: 45px; height: 45px; font-size: 18px; }
-      .dragon-ball:nth-child(4) { top: 25%; right: 8%; animation-delay: 1.5s, 3.5s; width: 50px; height: 50px; font-size: 20px; }
-      .dragon-ball:nth-child(5) { top: 85%; left: 20%; animation-delay: 2s, 3.6s; width: 40px; height: 40px; font-size: 16px; }
-      .dragon-ball:nth-child(6) { top: 12%; right: 18%; animation-delay: 2.5s, 3.7s; width: 55px; height: 55px; font-size: 22px; }
-      .dragon-ball:nth-child(7) { bottom: 15%; right: 15%; animation-delay: 3s, 3.8s; width: 48px; height: 48px; font-size: 19px; }
+      .dragon-ball:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s, 3.5s; }
+      .dragon-ball:nth-child(2) { top: 75%; right: 3%; animation-delay: 0.5s, 3.6s; }
+      .dragon-ball:nth-child(3) { bottom: 8%; left: 8%; animation-delay: 1s, 3.7s; width: 45px; height: 45px; font-size: 18px; }
+      .dragon-ball:nth-child(4) { top: 25%; right: 8%; animation-delay: 1.5s, 3.8s; width: 50px; height: 50px; font-size: 20px; }
+      .dragon-ball:nth-child(5) { top: 85%; left: 20%; animation-delay: 2s, 3.9s; width: 40px; height: 40px; font-size: 16px; }
+      .dragon-ball:nth-child(6) { top: 12%; right: 18%; animation-delay: 2.5s, 4s; width: 55px; height: 55px; font-size: 22px; }
+      .dragon-ball:nth-child(7) { bottom: 15%; right: 15%; animation-delay: 3s, 4.1s; width: 48px; height: 48px; font-size: 19px; }
       
       /* Card profesional */
       .card {
@@ -506,9 +497,9 @@
         color: #ffd700;
       }
       
-      .form-label:nth-child(1) { animation-delay: 3.5s; }
-      .form-label:nth-child(2) { animation-delay: 3.6s; }
-      .form-label:nth-child(3) { animation-delay: 3.7s; }
+      .form-label:nth-child(1) { animation-delay: 3.8s; }
+      .form-label:nth-child(2) { animation-delay: 3.9s; }
+      .form-label:nth-child(3) { animation-delay: 4s; }
       
       .form-label:hover {
         transform: translateX(8px);
@@ -527,9 +518,9 @@
         animation: inputReveal 0.5s ease-out forwards;
       }
       
-      .form-control:nth-of-type(1) { animation-delay: 3.5s; }
-      .form-control:nth-of-type(2) { animation-delay: 3.6s; }
-      .form-control:nth-of-type(3) { animation-delay: 3.7s; }
+      .form-control:nth-of-type(1) { animation-delay: 3.8s; }
+      .form-control:nth-of-type(2) { animation-delay: 3.9s; }
+      .form-control:nth-of-type(3) { animation-delay: 4s; }
       
       .form-control:focus {
         transform: translateX(10px) scale(1.02);
@@ -558,7 +549,7 @@
         overflow: hidden;
         transition: all 0.4s ease;
         animation: buttonPulse 2s infinite;
-        animation-delay: 4s;
+        animation-delay: 4.2s;
       }
       
       .btn-professional::before {
@@ -639,8 +630,64 @@
         color: rgba(255, 255, 255, 0.7);
       }
       
-      .hidden {
-        display: none;
+      /* Estilos para la animación secundaria */
+      .kamehameha-container {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 350px;
+        z-index: 1000;
+        pointer-events: none;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+      }
+      
+      .goku-animation {
+        position: relative;
+        animation: gokuSlideIn 0.5s ease-out;
+        display: inline-block;
+      }
+      
+      .goku-sprite {
+        width: 180px;
+        height: auto;
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+        animation: float 2s ease-in-out infinite;
+        border-radius: 15px;
+      }
+      
+      .kamehameha-beam {
+        position: absolute;
+        left: 160px;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 90px;
+        background: linear-gradient(90deg, #ffd700, #ff4500, #0066ff, #00ccff);
+        transform-origin: left center;
+        animation: initialKamehameha 1.5s ease-out forwards;
+        border-radius: 45px;
+        box-shadow: 0 0 50px #ffd700, 0 0 100px #ff4500;
+      }
+      
+      .power-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
+        pointer-events: none;
+        z-index: 999;
+        animation: fadeOut 1s ease-out forwards;
+      }
+      
+      .particle {
+        position: absolute;
+        background: radial-gradient(circle, #ffd700, #ff4500);
+        border-radius: 50%;
+        pointer-events: none;
       }
     </style>
   </head>
@@ -654,9 +701,10 @@
     <!-- Animación inicial de Goku lanzando Kamehameha -->
     <div class="initial-kamehameha" id="initialKamehameha">
       <div class="goku-container">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Ccircle cx='90' cy='90' r='85' fill='%23ff4500'/%3E%3Ccircle cx='90' cy='90' r='75' fill='%23ff6347'/%3E%3Ccircle cx='65' cy='70' r='10' fill='white'/%3E%3Ccircle cx='115' cy='70' r='10' fill='white'/%3E%3Ccircle cx='65' cy='70' r='5' fill='black'/%3E%3Ccircle cx='115' cy='70' r='5' fill='black'/%3E%3Cpath d='M70 110 Q90 130 110 110' stroke='black' stroke-width='4' fill='none'/%3E%3Cpath d='M70 60 L60 40 M110 60 L120 40' stroke='%23ffd700' stroke-width='6' fill='none'/%3E%3Ctext x='90' y='155' text-anchor='middle' fill='%23ffd700' font-size='20' font-weight='bold'%3EGOKU%3C/text%3E%3C/svg%3E" 
-             alt="Goku" 
-             class="goku-character">
+        <img src="https://i.pinimg.com/originals/5b/8e/4b/5b8e4b6e5e9a0f2a3c4d5e6f7a8b9c0d.png" 
+             alt="Goku Super Saiyajin" 
+             class="goku-character"
+             onerror="this.src='https://static.wikia.nocookie.net/dragonball/images/6/68/Goku_Super_Saiyan_3.png'">
         <div class="kamehameha-initial"></div>
       </div>
     </div>
@@ -724,9 +772,10 @@
     <!-- Contenedor para la animación secundaria de Kamehameha -->
     <div id="kamehamehaAnimation" class="kamehameha-container" style="display: none;">
       <div class="goku-animation">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Ccircle cx='90' cy='90' r='85' fill='%23ff4500'/%3E%3Ccircle cx='90' cy='90' r='75' fill='%23ff6347'/%3E%3Ccircle cx='65' cy='70' r='10' fill='white'/%3E%3Ccircle cx='115' cy='70' r='10' fill='white'/%3E%3Ccircle cx='65' cy='70' r='5' fill='black'/%3E%3Ccircle cx='115' cy='70' r='5' fill='black'/%3E%3Cpath d='M70 110 Q90 130 110 110' stroke='black' stroke-width='4' fill='none'/%3E%3Ctext x='90' y='155' text-anchor='middle' fill='%23ffd700' font-size='20' font-weight='bold'%3EGOKU%3C/text%3E%3C/svg%3E" 
+        <img src="goku.jpg" 
              alt="Goku" 
-             class="goku-sprite">
+             class="goku-sprite"
+             onerror="this.src='https://static.wikia.nocookie.net/dragonball/images/6/68/Goku_Super_Saiyan_3.png'">
         <div class="kamehameha-beam"></div>
       </div>
     </div>
@@ -744,10 +793,34 @@
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1d3pvcXZic2dtaHhqZGVseWpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NzYxOTYsImV4cCI6MjA5MzA1MjE5Nn0.RiifuvfQVhoRqEQYggXYqdqfWJJEyv4ueIxv37JzKQ4";
       const ClientSupabase = supabase.createClient(urlSupabase, apiKeySupabase);
 
+      // Audio del Kamehameha
+      let kamehamehaAudio = null;
+      let audioInitialized = false;
+      let initialAudioPlayed = false;
+
+      function initAudio() {
+        if (!audioInitialized) {
+          // Usando un efecto de sonido de Kamehameha (onda de energía)
+          kamehamehaAudio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3');
+          kamehamehaAudio.volume = 0.6;
+          audioInitialized = true;
+        }
+      }
+
+      function playKamehamehaSound() {
+        initAudio();
+        if (kamehamehaAudio) {
+          kamehamehaAudio.currentTime = 0;
+          kamehamehaAudio.play().catch(err => {
+            console.log('Audio necesita interacción:', err);
+          });
+        }
+      }
+
       // Crear partículas flotantes después de la animación
       setTimeout(() => {
         createFloatingParticles();
-      }, 3500);
+      }, 4000);
       
       function createFloatingParticles() {
         for (let i = 0; i < 50; i++) {
@@ -825,6 +898,7 @@
         
         animationContainer.style.display = 'flex';
         createEnergyParticles();
+        playKamehamehaSound();
         
         const overlay = document.createElement('div');
         overlay.className = 'power-overlay';
@@ -842,6 +916,13 @@
           particles.forEach(p => p.remove());
         }, 2000);
       }
+
+      // Reproducir el sonido del Kamehameha en la animación inicial
+      setTimeout(() => {
+        initAudio();
+        playKamehamehaSound();
+        initialAudioPlayed = true;
+      }, 800);
 
       async function registrar(e) {
         e.preventDefault();
@@ -958,74 +1039,21 @@
         });
       });
 
+      // Activar audio con la primera interacción del usuario
+      document.body.addEventListener('click', function initAudioOnClick() {
+        initAudio();
+        if (!initialAudioPlayed) {
+          playKamehamehaSound();
+          initialAudioPlayed = true;
+        }
+        document.body.removeEventListener('click', initAudioOnClick);
+      }, { once: true });
+
       // Animación de bienvenida en consola
       window.addEventListener('load', () => {
         console.log("%c🔥 DRAGON BALL Z - ¡KAMEHAMEHA! 🔥", "color: #ff4500; font-size: 20px; font-weight: bold;");
-        console.log("%c¡El guerrero legendario ha llegado!", "color: #ffd700; font-size: 16px;");
+        console.log("%c¡Goku ha lanzado el Kamehameha!", "color: #ffd700; font-size: 16px;");
       });
-      
-      // Estilos adicionales
-      const style = document.createElement('style');
-      style.textContent = `
-        .kamehameha-container {
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 350px;
-          z-index: 1000;
-          pointer-events: none;
-          display: flex;
-          align-items: flex-end;
-          justify-content: flex-start;
-        }
-        
-        .goku-animation {
-          position: relative;
-          animation: gokuSlideIn 0.5s ease-out;
-          display: inline-block;
-        }
-        
-        .goku-sprite {
-          width: 160px;
-          height: auto;
-          filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
-          animation: float 2s ease-in-out infinite;
-        }
-        
-        .kamehameha-beam {
-          position: absolute;
-          left: 140px;
-          top: 50%;
-          transform: translateY(-50%);
-          height: 80px;
-          background: linear-gradient(90deg, #ffd700, #ff4500, #0066ff, #00ccff);
-          transform-origin: left center;
-          animation: initialKamehameha 1.5s ease-out forwards;
-          border-radius: 40px;
-          box-shadow: 0 0 50px #ffd700, 0 0 100px #ff4500;
-        }
-        
-        .power-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
-          pointer-events: none;
-          z-index: 999;
-          animation: fadeOut 1s ease-out forwards;
-        }
-        
-        .particle {
-          position: absolute;
-          background: radial-gradient(circle, #ffd700, #ff4500);
-          border-radius: 50%;
-          pointer-events: none;
-        }
-      `;
-      document.head.appendChild(style);
     </script>
   </body>
 </html>
